@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moonify – Moon Phases and Skywatching Guide</title><meta name="description" content="Moonify explains the Moon’s phases, eclipses and easy skywatching tips in plain language.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet"><style>
+:root{--bg:#F6F5F1;--surface:#fff;--ink:#1B2036;--muted:#566079;--line:#DCDDE4;--night:#161A33;--n2:#2A3066;--moon:#EDEFF7;--acc:#A9761F;--soft:#F1E3BF;--btn:#F1E3BF;--serif:'Newsreader',Georgia,serif;--sans:'Figtree',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10132A;--surface:#181C38;--ink:#ECEEF8;--muted:#A3AAC4;--line:#2B3050;--acc:#E8C77A;--soft:#2B2A3F;--n2:#2A3066;}}
+:root[data-theme="dark"]{--bg:#10132A;--surface:#181C38;--ink:#ECEEF8;--muted:#A3AAC4;--line:#2B3050;--acc:#E8C77A;--soft:#2B2A3F;--n2:#2A3066;}
+html{scroll-behavior:smooth;scroll-padding-top:90px}*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.7 var(--sans)}
+a{color:inherit}a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}.read{max-width:720px;margin:0 auto}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 1.5rem/1 var(--serif)}.logo svg{width:30px;height:30px}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:.95rem;font-weight:500}nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--ink)}
+@media(max-width:760px){nav ul{gap:14px;font-size:.88rem}nav li.opt{display:none}}
+.ph{margin:0;position:relative;overflow:hidden;border-radius:14px;background:linear-gradient(160deg,var(--n2),var(--night) 70%);aspect-ratio:16/9}
+.ph::before{content:"";position:absolute;width:34%;aspect-ratio:1;border-radius:50%;right:12%;top:16%;background:radial-gradient(circle at 35% 35%,#FBF7EA,#CFC9B2)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:8px 14px;font-size:.8rem;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.hero{background:var(--night);color:var(--moon)}.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:72px}
+.hero h1{font:400 clamp(2.3rem,5.5vw,4rem)/1.05 var(--serif);margin:0 0 18px}.hero p{font-size:1.15rem;color:#C5CAE0;max-width:46ch;margin:0 0 26px}
+.btn{display:inline-block;background:var(--btn);color:#14182B;font-weight:600;text-decoration:none;padding:13px 24px;border-radius:999px;margin:0 8px 8px 0}.btn.alt{background:transparent;color:var(--moon);border:1px solid #5A6385}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr;padding-top:40px;padding-bottom:48px}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-bottom:1px solid var(--line)}
+.stats div{padding:22px 20px;border-right:1px solid var(--line)}.stats div:last-child{border:0}
+.stats b{display:block;font:600 1.9rem/1.1 var(--serif);color:var(--acc)}.stats span{font-size:.92rem;color:var(--muted)}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+section{padding:60px 0}h2{font:600 clamp(1.7rem,3.6vw,2.3rem)/1.2 var(--serif);margin:0 0 14px}h3{font:600 1.4rem/1.3 var(--serif);margin:38px 0 8px}
+.lead{color:var(--muted);font-size:1.1rem;max-width:64ch;margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:28px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}.card .ph{border-radius:0;aspect-ratio:3/2}
+.card div{padding:18px 20px 22px}.card h3{margin:0 0 6px;font-size:1.2rem}.card p{margin:0 0 10px;color:var(--muted);font-size:.96rem}.card a{font-weight:600;color:var(--acc);text-decoration:none}
+.article{background:var(--surface);border-block:1px solid var(--line)}.article h1{font:400 clamp(2rem,5vw,3.1rem)/1.1 var(--serif);margin:0 0 12px}
+.meta{color:var(--muted);font-size:.92rem;margin-bottom:24px}
+.article p,.article li{font-family:var(--serif);font-size:1.18rem;line-height:1.75}.article p{margin:0 0 18px}
+.article ul,.article ol{padding-left:1.3em;margin:0 0 18px}.article li{margin-bottom:8px}.article .ph{margin:26px 0}
+.toc{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:0 0 30px;background:var(--bg)}.toc ol{margin:10px 0 0;columns:2}.toc li{font:400 .96rem/1.5 var(--sans)!important}
+@media(max-width:600px){.toc ol{columns:1}}
+.note{border-left:4px solid var(--acc);background:var(--soft);padding:14px 18px;border-radius:0 10px 10px 0;margin:24px 0}.note p{font:400 .98rem/1.6 var(--sans)!important;margin:0!important;color:var(--ink)}
+.tablebox{overflow-x:auto;margin:0 0 22px}table{border-collapse:collapse;width:100%;min-width:480px;font:400 .97rem/1.5 var(--sans)}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}th{background:var(--bg)}
+.timeline{list-style:none;padding:0!important;border-left:2px solid var(--acc);margin-left:8px!important}.timeline li{padding-left:22px;position:relative}
+.timeline li::before{content:"";position:absolute;left:-7px;top:.7em;width:12px;height:12px;border-radius:50%;background:var(--acc)}.timeline b{font-family:var(--sans);font-size:.95rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 22px}.two div{border:1px solid var(--line);border-radius:12px;padding:16px 20px;background:var(--bg)}
+.two h4{margin:0 0 8px;font:600 1.1rem var(--serif)}.two ul{margin:0;padding-left:1.1em}.two li{font:400 .98rem/1.55 var(--sans)!important;margin-bottom:5px}
+@media(max-width:640px){.two{grid-template-columns:1fr}}
+.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 24px}
+.phases figure{margin:0;text-align:center;background:var(--night);border-radius:12px;padding:12px 6px;color:var(--moon);font:500 .82rem/1.3 var(--sans)}
+.phases svg{width:64px;height:64px;display:block;margin:0 auto 6px}
+@media(max-width:560px){.phases{grid-template-columns:repeat(2,1fr)}}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--acc);font-size:1.4rem;line-height:1}details[open] summary::after{content:"–"}details p{color:var(--muted);margin:10px 0 0}
+.sources li{margin-bottom:6px}.sources a{color:var(--acc)}
+.disclaimer{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px}.disclaimer h2{font-size:1.5rem}.disclaimer p{color:var(--muted);margin:0 0 12px;font-size:.98rem}
+footer{background:var(--night);color:#C5CAE0;padding:48px 0 30px;font-size:.95rem}footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer h4{margin:0 0 10px;color:#fff;font:600 1.05rem var(--serif)}footer ul{list-style:none;margin:0;padding:0}footer li{margin-bottom:8px}
+footer a{color:#C5CAE0;text-decoration:none}footer a:hover{color:#fff;text-decoration:underline}
+footer .small{border-top:1px solid rgba(255,255,255,.12);margin-top:30px;padding-top:18px;font-size:.85rem;color:#98A0BE}
+@media(max-width:720px){footer .cols{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="top"><div class="wrap bar"><a class="logo" href="#top" aria-label="Moonify home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#E8C77A"/><circle cx="22" cy="12" r="12" fill="var(--bg)"/></svg>Moonify</a>
+<nav aria-label="Main"><ul><li><a href="#topics">Topics</a></li><li><a href="#guide">Phases guide</a></li><li class="opt"><a href="#faq">FAQ</a></li><li class="opt"><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></nav></div></header>
+<main id="top"><div class="hero"><div class="wrap"><div><h1>Learn to read the Moon.</h1><p>Moonify is a friendly guide to the Moon’s phases, eclipses and easy skywatching. No telescope needed, just curiosity and a clear sky.</p><a class="btn" href="#guide">Read the phases guide</a><a class="btn alt" href="#topics">Browse topics</a></div><figure class="ph"><img src="images/hero.jpg" alt="Large full moon in a dark night sky" onerror="this.remove()"></figure></div></div>
+<div class="stats"><div><b>29.5 days</b><span>one full cycle of phases</span></div><div><b>8 phases</b><span>from New to Waning Crescent</span></div><div><b>384,400 km</b><span>average distance to the Moon</span></div><div><b>27.3 days</b><span>one orbit around Earth</span></div></div>
+<section id="topics"><div class="wrap"><h2>What you’ll find on Moonify</h2><p class="lead">Beginner-friendly explanations that connect what you see in the sky with the science behind it.</p><div class="cards"><div class="card"><figure class="ph"><img src="images/moon-phases.jpg" alt="Moon in several phases" onerror="this.remove()"></figure><div><h3>Moon phases</h3><p>Why the Moon changes shape, and how to name each phase.</p><a href="#eight">See the phases</a></div></div><div class="card"><figure class="ph"><img src="images/skywatching.jpg" alt="Person looking at the night sky" onerror="this.remove()"></figure><div><h3>Skywatching</h3><p>Simple ways to enjoy the Moon with your eyes or binoculars.</p><a href="#watch">How to watch</a></div></div><div class="card"><figure class="ph"><img src="images/eclipse-card.jpg" alt="Lunar eclipse over a city" onerror="this.remove()"></figure><div><h3>Eclipses and events</h3><p>Lunar and solar eclipses, supermoons and blue moons explained.</p><a href="#events">Learn more</a></div></div><div class="card"><figure class="ph"><img src="images/photography.jpg" alt="Camera on a tripod pointed at the Moon" onerror="this.remove()"></figure><div><h3>Moon photography</h3><p>Easy tips for sharper, better Moon photos with a phone or camera.</p><a href="#photo">Try these tips</a></div></div></div></div></section>
+<section class="article" id="guide"><div class="wrap"><div class="read"><article><h1>The Beginner’s Guide to Moon Phases</h1><div class="meta">By the Moonify team · Updated December 2026 · 12 min read</div><p>Every few weeks the Moon grows from a thin sliver into a bright disc and fades again. This guide explains why that happens, how to name each phase and how to enjoy the Moon from your own balcony, rooftop or garden.</p><figure class="ph"><img src="images/article-main.jpg" alt="Full moon rising over a quiet horizon" onerror="this.remove()"><figcaption>The Moon looks different every night, but the cycle is predictable.</figcaption></figure>
+<nav class="toc" aria-label="In this guide"><strong>In this guide</strong><ol><li><a href="#why">Why the Moon changes</a></li><li><a href="#eight">The eight phases</a></li><li><a href="#waxing">Waxing or waning?</a></li><li><a href="#watch">How to watch the Moon</a></li><li><a href="#events">Eclipses and supermoons</a></li><li><a href="#illusion">The Moon illusion</a></li><li><a href="#photo">Moon photography</a></li><li><a href="#myths">Common myths</a></li><li><a href="#culture">Moon and calendars</a></li></ol></nav>
+<h3 id="why">1. Why the Moon changes shape</h3>
+<p>The Moon does not make its own light. It shines because it reflects sunlight, and at any moment half of it is lit by the Sun. What changes from night to night is how much of that lit half we can see from Earth, which depends on where the Moon is in its orbit.</p>
+<p>The Moon takes about 29.5 days to go from one New Moon to the next. This is called the synodic month, and it is the basis of the word “month”. It is slightly longer than the 27.3 days the Moon needs to circle Earth once against the stars, because Earth also moves around the Sun while the Moon orbits.</p>
+<h3 id="eight">2. The eight phases</h3>
+<p>Astronomers usually divide the cycle into eight named phases. The diagram below shows them as seen from the northern hemisphere, including from India.</p>
+<div class="phases"><figure><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#2B3158"/></svg>New Moon</figure><figure><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#2B3158"/><path d="M32 2A30 30 0 0 1 32 62A15.0 30 0 0 0 32 2Z" fill="#F3EDD2"/></svg>Waxing Crescent</figure><figure><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#2B3158"/><path d="M32 2A30 30 0 0 1 32 62A0.0 30 0 0 1 32 2Z" fill="#F3EDD2"/></svg>First Quarter</figure><figure><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#2B3158"/><path d="M32 2A30 30 0 0 1 32 62A15.0 30 0 0 1 32 2Z" fill="#F3EDD2"/></svg>Waxing Gibbous</figure><figure><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#F3EDD2"/></svg>Full Moon</figure><figure><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#2B3158"/><path d="M32 2A30 30 0 0 1 32 62A15.0 30 0 0 1 32 2Z" fill="#F3EDD2" transform="translate(64 0) scale(-1 1)"/></svg>Waning Gibbous</figure><figure><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#2B3158"/><path d="M32 2A30 30 0 0 1 32 62A0.0 30 0 0 1 32 2Z" fill="#F3EDD2" transform="translate(64 0) scale(-1 1)"/></svg>Third Quarter</figure><figure><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#2B3158"/><path d="M32 2A30 30 0 0 1 32 62A15.0 30 0 0 0 32 2Z" fill="#F3EDD2" transform="translate(64 0) scale(-1 1)"/></svg>Waning Crescent</figure></div>
+<div class="tablebox"><table><thead><tr><th>Phase</th><th>Approx. day of cycle</th><th>What you see</th><th>When it is up</th></tr></thead><tbody>
+<tr><td>New Moon</td><td>0</td><td>Almost invisible</td><td>Near the Sun, so mostly in daytime</td></tr>
+<tr><td>Waxing Crescent</td><td>1–6</td><td>Thin curve on the right</td><td>Evening, low in the west</td></tr>
+<tr><td>First Quarter</td><td>7–8</td><td>Right half lit</td><td>Afternoon to around midnight</td></tr>
+<tr><td>Waxing Gibbous</td><td>9–13</td><td>More than half lit</td><td>Most of the evening</td></tr>
+<tr><td>Full Moon</td><td>14–15</td><td>Whole disc lit</td><td>Sunset to sunrise</td></tr>
+<tr><td>Waning Gibbous</td><td>16–21</td><td>Left side lit, shrinking</td><td>Late evening to morning</td></tr>
+<tr><td>Third Quarter</td><td>22–23</td><td>Left half lit</td><td>Midnight to morning</td></tr>
+<tr><td>Waning Crescent</td><td>24–28</td><td>Thin curve on the left</td><td>Before sunrise, low in the east</td></tr></tbody></table></div>
+<figure class="ph"><img src="images/phases.jpg" alt="Photo series showing the Moon in different phases" onerror="this.remove()"><figcaption>Phases follow the same order every month.</figcaption></figure>
+<h3 id="waxing">3. Waxing or waning? A quick trick</h3>
+<p>“Waxing” means the lit part is growing, and “waning” means it is shrinking. In the northern hemisphere, a Moon lit on the right side is waxing and a Moon lit on the left side is waning. In the southern hemisphere the sides are reversed, so the Moon looks flipped.</p>
+<p>Another handy clue is timing. A waxing Moon is visible in the evening sky, while a waning Moon rises late and is best seen in the early morning.</p>
+<h3 id="watch">4. How to watch the Moon</h3>
+<p>You do not need a telescope to enjoy the Moon. Your eyes, and later a pair of binoculars, are enough to begin.</p>
+<ul><li><strong>Look along the terminator.</strong> This is the line between light and shadow. Shadows are longest here, so craters and mountains stand out sharply.</li>
+<li><strong>Do not wait for the Full Moon.</strong> A full disc looks flat because sunlight hits it head-on. Crescents and quarters show far more detail.</li>
+<li><strong>Find the dark patches.</strong> These are lunar maria, vast plains of ancient solidified lava.</li>
+<li><strong>Keep a Moon diary.</strong> Note the date, time and shape for a month and you will see the pattern yourself.</li></ul>
+<div class="two"><div><h4>Easy to spot by eye</h4><ul><li>The dark maria, which people have seen as faces or shapes</li><li>Bright rays around young craters on a Full Moon</li><li>Earthshine, the faint glow on the dark part of a thin crescent</li></ul></div>
+<div><h4>Better with binoculars</h4><ul><li>Craters such as Copernicus and Tycho</li><li>Mountain ranges along the terminator</li><li>The edges of the large maria</li></ul></div></div>
+<h3 id="events">5. Eclipses, supermoons and blue moons</h3>
+<p>A <strong>lunar eclipse</strong> happens at Full Moon, when Earth moves between the Sun and the Moon and its shadow falls on the Moon. The Moon often turns a coppery red. A <strong>solar eclipse</strong> happens at New Moon, when the Moon passes in front of the Sun. We do not get an eclipse every month because the Moon’s orbit is tilted by about five degrees compared with Earth’s path around the Sun.</p>
+<p>A <strong>supermoon</strong> is a popular term for a Full Moon that happens near the Moon’s closest point to Earth, so it can look slightly larger and brighter. The difference is real but modest. A <strong>blue moon</strong> usually means a second Full Moon in the same calendar month, and it does not actually look blue.</p>
+<div class="note"><p><strong>Safety:</strong> A lunar eclipse is safe to watch with the naked eye. A solar eclipse is not. Never look at the Sun without proper certified eclipse glasses or a certified solar filter.</p></div>
+<figure class="ph"><img src="images/eclipse.jpg" alt="Moon during a lunar eclipse with a reddish colour" onerror="this.remove()"><figcaption>During a total lunar eclipse the Moon can look reddish.</figcaption></figure>
+<h3 id="illusion">6. Why the Moon looks huge near the horizon</h3>
+<p>Many people notice that a rising Moon seems much bigger than a high Moon. This is the Moon illusion. The Moon is actually the same size in the sky. Scientists believe the effect comes from how our brain judges size against trees, buildings and the horizon. You can check this by holding a small coin at arm’s length: it will cover the Moon in both positions.</p>
+<h3 id="photo">7. Simple Moon photography</h3>
+<ul><li>Use a tripod or rest your phone on a steady surface.</li><li>Tap on the Moon and lower the exposure so the surface detail is not washed out.</li><li>Use a timer or remote shutter to avoid shaking the camera.</li><li>Include a tree or building in the frame for scale and mood.</li><li>For close-ups, a camera with a zoom lens or a small telescope works best.</li></ul>
+<h3 id="myths">8. Common Moon myths</h3>
+<ul><li><strong>“There is a dark side of the Moon.”</strong> The Moon has a far side that we never see from Earth, but it receives just as much sunlight as the near side.</li>
+<li><strong>“The Moon only comes out at night.”</strong> It is often visible in daytime, especially around the quarter phases.</li>
+<li><strong>“Earth’s shadow causes the phases.”</strong> Phases come from our viewing angle of the sunlit half. Earth’s shadow only matters during a lunar eclipse.</li></ul>
+<h3 id="culture">9. The Moon and calendars</h3>
+<p>For thousands of years people have used the Moon to keep time. Many traditional calendars, including the Hindu and Islamic calendars, are based on the Moon’s cycle, which is why the dates of some festivals change each year on the Gregorian calendar. Looking up at the Moon connects us to a very old human habit.</p>
+<h3>Your first-month Moon plan</h3>
+<ul><li>Week 1: Find the thin crescent after sunset.</li><li>Week 2: Look at the First Quarter with binoculars along the terminator.</li><li>Week 3: Watch the Full Moon rise and notice its colour.</li><li>Week 4: Wake early to spot the Waning Crescent before sunrise.</li></ul>
+<div class="note"><p><strong>Key takeaway:</strong> The Moon’s phases are a predictable cycle of light and shadow, not a mystery. With a clear sky and a little patience, you can learn to read the Moon like a calendar.</p></div>
+</article></div></div></section>
+<section id="faq"><div class="wrap"><div class="read"><h2>Frequently asked questions</h2><details><summary>How long is one lunar cycle?</summary><p>About 29.5 days from one New Moon to the next.</p></details><details><summary>Why can I sometimes see the Moon in the daytime?</summary><p>The Moon is above the horizon for part of the day for much of the month. It is easiest to spot around the quarter phases.</p></details><details><summary>Do I need a telescope?</summary><p>No. Your eyes and a basic pair of binoculars show a surprising amount of detail.</p></details><details><summary>Is the Moon the same everywhere on Earth?</summary><p>The phase is the same everywhere at the same moment, but it can look flipped between the northern and southern hemispheres.</p></details><details><summary>Does Moonify give advice on health or behaviour?</summary><p>No. Moonify covers astronomy and general sky observing only.</p></details></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="read sources"><h2>Further reading</h2><p class="lead" style="margin-bottom:14px">Trusted public sources if you want to learn more:</p><ul><li><a href="https://science.nasa.gov/moon/" rel="noopener" target="_blank">NASA – Earth’s Moon</a></li><li><a href="https://moon.nasa.gov/" rel="noopener" target="_blank">NASA – Moon Resources</a></li><li><a href="https://www.timeanddate.com/moon/phases/" rel="noopener" target="_blank">Time and Date – Moon Phase Calendar</a></li></ul></div></div></section>
+<section id="about" style="padding-top:0"><div class="wrap"><div class="read"><h2>About Moonify</h2><p class="lead">Moonify was created to make the Moon easier to understand. We write original, plain-language articles about lunar phases and skywatching, based on widely available scientific information, and we update them when better information appears.</p></div></div></section>
+<section id="contact" style="padding-top:0"><div class="wrap"><div class="read"><h2>Contact</h2><p class="lead">Questions, corrections or topic ideas? Email us at <a href="mailto:hello@yourdomain.com">hello@yourdomain.com</a>. We aim to reply within a few working days.</p></div></div></section>
+<section id="disclaimer" style="padding-top:0"><div class="wrap"><div class="read"><div class="disclaimer"><h2>Disclaimer</h2>
+<p>The content on Moonify is provided for general informational and educational purposes only. We try to keep information accurate and up to date, but we make no guarantees about completeness, accuracy or suitability. Astronomical times, dates and mission details can change, so please check official sources such as NASA or your national space agency for the latest information. Any action you take based on this site, including observing the sky, is at your own risk. Never look directly at the Sun, and take care when observing in the dark.</p>
+<p>This site may include links to third-party websites. We do not control and are not responsible for their content or practices. This site may display advertising, including ads served by third parties such as Google. Advertisements do not represent endorsements by Moonify.</p>
+<p>Please read our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms &amp; Conditions</a> for more details.</p></div></div></div></section></main>
+<footer><div class="wrap"><div class="cols"><div><h4>Moonify</h4><p>A friendly guide to the Moon’s phases and skywatching.</p></div>
+<div><h4>Explore</h4><ul><li><a href="#topics">Topics</a></li><li><a href="#guide">Phases guide</a></li><li><a href="#faq">FAQ</a></li><li><a href="#about">About</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms &amp; Conditions</a></li><li><a href="#disclaimer">Disclaimer</a></li><li><a href="#contact">Contact</a></li></ul></div></div>
+<div class="small">© 2026 Moonify. All rights reserved. Content is for general information and education only.</div></div></footer></body></html>
